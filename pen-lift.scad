@@ -19,7 +19,7 @@ cup_d = 2.5;
 spring_down = face_gap + 2 * cup_d;
 
 spine_t = 5;
-spine_x0 = -18;
+spine_x0 = -4.5;
 spine_x1 = 18;
 foot_y1 = 16;
 
@@ -31,15 +31,16 @@ slide_d = 4.8;
 spring_rod_d = 2;
 spring_rod_seat = 2.4;
 spring_rod_slide = 2.6;
-spring_rod_z0 = rest_z + 1.5;
+spring_rod_z0 = foot_z0;
 
 pen_af = 7.8;
 hole_af = 7.7;
+pen_x = 3;
 pen_y = 24;
 pen_len = 157;
 pen_nose = 18;
 
-holder_x0 = -16;
+holder_x0 = -4.5;
 holder_x1 = 16;
 holder_y0 = 5;
 holder_y1 = 31;
@@ -55,7 +56,7 @@ plate_x1 = leg_x0 + spine_t;
 plate_y0 = 3.9;
 mount_z0 = servo_z - servo_gap_z / 2 - 3;
 mount_z1 = servo_z + servo_gap_z / 2 + 3;
-notch_d = 10;
+notch_d = 7;
 
 orange = [0.95, 0.40, 0.13];
 pen_orange = [0.93, 0.38, 0.05];
@@ -93,14 +94,13 @@ module guide() {
                     cube([spine_x1 - spine_x0, foot_y1, foot_t]);
             }
 
-            for (sx = [-1, 1])
-                translate([sx * rod_x, rod_y, foot_z0 - 1])
-                    cylinder(d = seat_d, h = rod_len + 2, $fn = 24);
+            translate([rod_x, rod_y, foot_z0 - 1])
+                cylinder(d = seat_d, h = rod_len + 2, $fn = 24);
 
             translate([0, rod_y, top_z0 - 0.1])
                 cylinder(d = spring_od + 1.0, h = cup_d + 0.1, $fn = 20);
-            translate([0, rod_y, top_z0 + cup_d - 0.1])
-                cylinder(d = spring_rod_seat, h = foot_t, $fn = 16);
+            translate([0, rod_y, foot_z0 - 1])
+                cylinder(d = spring_rod_seat, h = rod_len + 2, $fn = 16);
 
             translate([servo_x - servo_gap_x / 2, plate_y0 - 1, servo_z - servo_gap_z / 2])
                 cube([servo_gap_x, spine_t + 2, servo_gap_z]);
@@ -117,16 +117,15 @@ module holder() {
             translate([holder_x0, holder_y0, 0])
                 cube([holder_x1 - holder_x0, holder_y1 - holder_y0, bush_h]);
 
-            for (sx = [-1, 1])
-                translate([sx * rod_x, rod_y, -1])
-                    cylinder(d = slide_d, h = bush_h + 2, $fn = 24);
+            translate([rod_x, rod_y, -1])
+                cylinder(d = slide_d, h = bush_h + 2, $fn = 24);
 
             translate([0, rod_y, bush_h - cup_d])
                 cylinder(d = spring_od + 1.0, h = cup_d + 1, $fn = 20);
             translate([0, rod_y, -1])
                 cylinder(d = spring_rod_slide, h = bush_h + 2, $fn = 16);
 
-            translate([0, pen_y, -1])
+            translate([pen_x, pen_y, -1])
                 pen_hex(hole_af, bush_h + 2);
 
             translate([holder_x1 - notch_d, rod_y + slide_d / 2 + 1.2, 2.5])
@@ -144,9 +143,8 @@ module spring_rod() {
 
 module rods() {
     color(orange) {
-        for (sx = [-1, 1])
-            translate([sx * rod_x, rod_y, foot_z0])
-                guide_rod();
+        translate([rod_x, rod_y, foot_z0])
+            guide_rod();
         translate([0, rod_y, spring_rod_z0])
             spring_rod();
     }
@@ -171,7 +169,7 @@ module spring() {
 }
 
 module stabilo() {
-    translate([0, pen_y, 0.2]) {
+    translate([pen_x, pen_y, 0.2]) {
         color([0.15, 0.15, 0.16])
             cylinder(d = 1.1, h = 2.2, $fn = 12);
         color([0.72, 0.74, 0.76])
