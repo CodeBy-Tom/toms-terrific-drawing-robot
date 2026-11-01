@@ -48,6 +48,7 @@ holder_y1 = 31;
 servo_x = 35;
 servo_z = (foot_z0 + top_z1) / 2 - 6;
 servo_screw = 14;
+servo_hole = 1.6;
 servo_gap_x = 23.6;
 servo_gap_z = 13.0;
 mount_x0 = servo_x - servo_screw - 4;
@@ -107,7 +108,7 @@ module guide() {
             for (sx = [-1, 1])
                 translate([servo_x + sx * servo_screw, plate_y0 - 1, servo_z])
                     rotate([-90, 0, 0])
-                        cylinder(d = 2.2, h = spine_t + 2, $fn = 14);
+                        cylinder(d = servo_hole, h = spine_t + 2, $fn = 14);
         }
 }
 
