@@ -1,0 +1,29 @@
+﻿Designator,Footprint,Quantity,Value,LCSC Part #
+"C1, C2, C4",C_1206,3,1uF,C1848
+C3,C_0603,1,10uF,C19702
+"C5, C9",CP_Elec_6.3x7.7,2,100uF,
+"C6, C7, C8",C_0603,3,100nF,C14663
+D1,LED_D5.0mm_Clear,1,LED,
+D2,D_SOD-123,1,B5819W,C64885
+"D3, D5",D_DO-214AC(SMA),2,1SMA5927A,C19077489
+D6,D_SMB,1,SMBJ24A,C19077578
+F1,1812,1,LUTE 1812L300/30GR,
+J1,SolderWire_14AWG,1,24 Volt Supply,
+J2,PinHeader_2x02_P2.54mm_Vertical,1,Conn_02x02_Counter_Clockwise,
+J3,PinHeader_1x04_P2.00mm_Vertical,1,Stepper 1,
+J4,PinHeader_1x02_P2.54mm_Vertical,1,5 Volt Supply,
+J5,PinHeader_1x04_P2.00mm_Vertical,1,Stepper 2,
+"J6, J7",PinHeader_1x02_P2.54mm_Vertical,2,Limit Switch,
+J8,PinSocket_1x14_P2.54mm_Vertical,1,Conn_01x14,
+J9,PinHeader_1x03_P2.54mm_Vertical,1,Servo,
+"Q1, Q3",Q_SOT-89,2,XR5P06Q,
+Q2,Q_SOT-23,1,2N7002,C8545
+Q4,Q_SOT-23,1,A1015,C41375129
+"R1, R3, R5, R6, R7",R_0603,5,10kΩ,C17902
+"R10, R8, R9",R_0603,3,100kΩ,C25803
+"R11, R4",R_0603,2,1kΩ,C21190
+R2,R_0603,1,200Ω,C8218
+"S1, S2",SW_TS-1088-AR02016,2,"Tactile Button, 160gf",C720477
+U1,SOT-23-5,1,AP2112K-3.3,
+"U4, U5",tmc2209_module,2,TMC2209,
+U6,ESP32-S2-MINI-1,1,ESP32-S3-MINI-1,

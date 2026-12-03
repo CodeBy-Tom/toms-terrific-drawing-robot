@@ -34,7 +34,7 @@ spring_rod_slide = 2.6;
 spring_rod_z0 = foot_z0;
 
 pen_af = 7.8;
-hole_af = 7.7;
+hole_af = 8.7;
 pen_x = 3;
 pen_y = 24;
 pen_len = 157;
@@ -43,7 +43,10 @@ pen_nose = 18;
 holder_x0 = -4.5;
 holder_x1 = 16;
 holder_y0 = 5;
-holder_y1 = 31;
+out_wall = 4;
+holder_y1 = pen_y + hole_af / 2 + out_wall;
+
+insert_d = 5.6;
 
 servo_x = 35;
 servo_z = (foot_z0 + top_z1) / 2 - 6;
@@ -58,6 +61,14 @@ plate_y0 = 3.9;
 mount_z0 = servo_z - servo_gap_z / 2 - 3;
 mount_z1 = servo_z + servo_gap_z / 2 + 3;
 notch_d = 7;
+
+boss_x0 = 1.0;
+boss_x1 = 11.0;
+boss_y0 = -9;
+boss_y1 = 0;
+mount_screw_y = (boss_y0 + boss_y1) / 2;
+mount_screw_z0 = 24;
+mount_screw_z1 = 42;
 
 orange = [0.95, 0.40, 0.13];
 pen_orange = [0.93, 0.38, 0.05];
@@ -93,6 +104,8 @@ module guide() {
                     cube([spine_x1 - spine_x0, foot_y1, foot_t]);
                 translate([spine_x0, 0, top_z0])
                     cube([spine_x1 - spine_x0, foot_y1, foot_t]);
+                translate([boss_x0, boss_y0, foot_z0])
+                    cube([boss_x1 - boss_x0, -boss_y0, 48 - foot_z0]);
             }
 
             translate([rod_x, rod_y, foot_z0 - 1])
@@ -109,6 +122,11 @@ module guide() {
                 translate([servo_x + sx * servo_screw, plate_y0 - 1, servo_z])
                     rotate([-90, 0, 0])
                         cylinder(d = servo_hole, h = spine_t + 2, $fn = 14);
+
+            for (z = [mount_screw_z0, mount_screw_z1])
+                translate([boss_x0 - 1, mount_screw_y, z])
+                    rotate([0, 90, 0])
+                        cylinder(d = 2.4, h = boss_x1 - boss_x0 + 2, $fn = 14);
         }
 }
 
@@ -127,7 +145,11 @@ module holder() {
                 cylinder(d = spring_rod_slide, h = bush_h + 2, $fn = 16);
 
             translate([pen_x, pen_y, -1])
-                pen_hex(hole_af, bush_h + 2);
+                hex_prism(hole_af, bush_h + 2);
+
+            translate([pen_x, pen_y + hole_af / 2 - 0.4, bush_h / 2])
+                rotate([-90, 0, 0])
+                    cylinder(d = insert_d, h = out_wall + 1.4, $fn = 28);
 
             translate([holder_x1 - notch_d, rod_y + slide_d / 2 + 1.2, 2.5])
                 cube([notch_d + 1, holder_y1 - 2.5 - (rod_y + slide_d / 2 + 1.2), bush_h - 5]);
@@ -208,15 +230,25 @@ module paper() {
             cube([56, 36, 0.25]);
 }
 
-module assembly() {
+module pen_parts() {
     guide();
     translate([0, 0, holder_z])
         holder();
     rods();
     spring();
     sg90();
+}
+
+module assembly() {
+    pen_parts();
     paper();
 }
+
+function pen_tip() = [pen_x, pen_y, 0];
+function pen_mount_screws() = [mount_screw_y, mount_screw_z0, mount_screw_z1];
+function pen_boss() = [boss_x0, boss_x1, boss_y0, boss_y1];
+module pen_assembly() { pen_parts(); }
+module pen_body() { stabilo(); }
 
 module guide_print() {
     translate([0, 0, -foot_z0])
