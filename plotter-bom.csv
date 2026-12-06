@@ -1,0 +1,20 @@
+﻿Supplier,PCB reference or use,Part,Supplier SKU or ASIN,Qty per plotter,Reported order qty,Status,Product URL
+Bürklin,"C1, C2, C4","Samsung MLCC, 1 µF, 50 V, 1206",46D6578,3,13,Ordered,
+Bürklin,C3,"TDK MLCC, 10 µF, 25 V, X5R, 0603, ±20%",75D5123,1,11,Ordered,
+Bürklin,"C5, C9","Würth SMD electrolytic capacitor, 100 µF, 35 V, 6.3 × 7.7 mm",14D2054,2,7,Ordered,
+Bürklin,Q2,"Diotec 2N7002 N-channel MOSFET, SOT-23",09S4504,1,20,Ordered,
+Bürklin,D6,"Littelfuse SMBJ24A TVS diode, 24 V, 600 W, SMB",74P4111,1,11,Ordered,
+Reichelt,D1,Kingbright L-7113SEC-J4 orange 5 mm through-hole LED,LED 5-14000 OR,1,,Specified,https://www.reichelt.de/de/de/shop/produkt/led_5_mm_tht_orange_14000_mcd_20_-156322
+LCSC,U6,Espressif ESP32-S3-MINI-1-N4R2 module,C3013941,1,1,Ordered,
+LCSC,U1,Diodes Inc. AP2112K-3.3TRG1 3.3 V regulator,C23380830,1,5,Ordered,
+LCSC,"C5, C9","RVT1V101M0607 SMD electrolytic capacitor, 100 µF, 35 V",C72478,2,20,Ordered,
+LCSC,F1,LUTE 1812L300/30GR resettable fuse,C48985875,1,5,Ordered,
+LCSC,D6,SMBJ24A TVS diode,C19077578,1,5,Ordered,
+LCSC,"Q1, Q3","XR5P06Q P-channel MOSFET, SOT-89",C49305513,2,10,Ordered,
+LCSC,Q2,"2N7002 N-channel MOSFET, SOT-23",C8545,1,50,Ordered,
+LCSC,D2,"B5819W Schottky diode, SOD-123",C64885,1,50,Ordered,
+LCSC,Q4,A1015 transistor,C41375129,1,50,Ordered,
+3DJake,X and Y axes,"Bondtech NEMA17 Pancake Stepper, 25 mm",BTE-13003A,2,,Specified,https://www.3djake.de/bondtech/nema17-pancake-stepper-25mm
+Amazon.de,Pen lift,Torcster NR-85 MG Digital V2 mini servo,B08VMRP2N3,1,,Selected,https://www.amazon.de/dp/B08VMRP2N3
+Amazon.de,"U4, U5",TMC2209-compatible STEP/DIR stepper driver modules,B0HJ6CW5DZ,2,2,Ordered,https://www.amazon.de/dp/B0HJ6CW5DZ
+Amazon.de,Pen holder,"STABILO point 88 fineliners, Office colours",B0014EJMH8,1,10,Ordered,https://www.amazon.de/dp/B0014EJMH8

@@ -8,7 +8,16 @@ desktop.ini
 *.swp
 *~
 
-# OpenSCAD intermediates
+# OpenSCAD garbage
 *.echo
 *.deps
 *.bak
+
+# Test programs, old pictures and other things the project does not need
+/Non Professional/
+
+# The flag pattern stays on this PC only
+flag_gcode.h
+
+# The parts are shared as STEP files in step/
+/stl/
