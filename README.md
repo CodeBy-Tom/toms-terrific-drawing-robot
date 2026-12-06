@@ -78,7 +78,9 @@ Right now the robot runs on an ESP32 dev board on a breadboard, with these pins.
 
 ## Demo video
 
+Click the picture to watch it on YouTube:
 
+[![Demo video on YouTube](https://img.youtube.com/vi/0SyRN2DghCc/maxresdefault.jpg)](https://youtu.be/0SyRN2DghCc)
 
 ## Photos
 
