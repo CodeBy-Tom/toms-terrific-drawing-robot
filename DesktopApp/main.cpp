@@ -507,6 +507,25 @@ std::string BuildGcode() {
     return gcode;
 }
 
+// How many instructions the robot gets: every G0, G1, M3 and M5 line
+int CountInstructions(const std::string& gcode) {
+    int count = 0;
+    size_t at = 0;
+    while (at < gcode.size()) {
+        const char first = gcode[at];
+        const char second = at + 1 < gcode.size() ? gcode[at + 1] : 0;
+        if (first == 'G' || (first == 'M' && (second == '3' || second == '5'))) {
+            ++count;
+        }
+        const size_t end = gcode.find('\n', at);
+        if (end == std::string::npos) {
+            break;
+        }
+        at = end + 1;
+    }
+    return count;
+}
+
 void SendPlot() {
     if (!g.connected || g.sending || g.trace.strokes.empty()) {
         return;
@@ -515,9 +534,11 @@ void SendPlot() {
     if (gcode.empty()) {
         return;
     }
+    // The first line is the count, so the robot can show a progress bar
+    const std::string packet = "M100 S" + std::to_string(CountInstructions(gcode)) + "\n" + gcode;
     g.sending = true;
     UpdateSendButton();
-    BleSendGcode(gcode.c_str());
+    BleSendGcode(packet.c_str());
 }
 
 void TraceCurrent(HWND hwnd, bool shrinkToPage) {
